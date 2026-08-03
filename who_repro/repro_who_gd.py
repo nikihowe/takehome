@@ -30,6 +30,8 @@ from sklearn.model_selection import train_test_split
 
 from who_data import load_who
 
+from figs import fig_path
+
 X, y = load_who()
 D = X.shape[1]
 NUM_REPEATS = 30
@@ -118,7 +120,7 @@ axes[2].set_title("GD does not interpolate at finite budget")
 axes[2].legend(fontsize=8)
 
 fig.tight_layout()
-fig.savefig("who_fig3_gd.png", dpi=150)
+fig.savefig(fig_path("who_fig3_gd.png"), dpi=150)
 
 print(f"D = {D}\n")
 piv = df.pivot_table(index="Num. Training Samples", columns="Solver",

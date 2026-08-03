@@ -7,8 +7,10 @@ Reproduces the classic double-descent figure. Uses the min-norm solution
 import numpy as np
 import matplotlib.pyplot as plt
 
-from data import Problem
+from dataset import Problem
 from solvers import minnorm_solve
+
+from figs import fig_path
 
 N = 100
 D_MAX = 300
@@ -101,7 +103,7 @@ def plot(ds, test, train, decay, fname, logx=False):
         ax.spines[side].set_visible(False)
     ax.legend(frameon=False, loc="upper right")
     fig.tight_layout()
-    fig.savefig(fname, dpi=160)
+    fig.savefig(fig_path(fname), dpi=160)
     print(f"wrote {fname}")
 
 

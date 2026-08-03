@@ -11,8 +11,10 @@ which localises the spike entirely in the variance term.
 import numpy as np
 import matplotlib.pyplot as plt
 
-from data import Problem
+from dataset import Problem
 from solvers import minnorm_solve
+
+from figs import fig_path
 
 N = 100
 D_MAX = 300
@@ -96,7 +98,7 @@ def plot(p, ds, smin, wnorm, bias2, var):
     fig.suptitle(f"Anatomy of the interpolation spike  (n = {N}, $\\sigma$ = {SIGMA}, "
                  f"{N_SEEDS} seeds)", fontsize=11, x=0.005, ha="left")
     fig.tight_layout()
-    fig.savefig("diagnostics.png", dpi=160)
+    fig.savefig(fig_path("diagnostics.png"), dpi=160)
     print("wrote diagnostics.png")
 
 

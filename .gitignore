@@ -1,14 +1,14 @@
-.venv/
 __pycache__/
 *.pyc
-.ipynb_checkpoints/
+.venv/
+cache/
+
+# macOS
 .DS_Store
 
-# artifacts — keep the code, not the outputs
-*.pt
-*.pth
-*.ckpt
-*.safetensors
-*.npy
-*.npz
-wandb/
+# Employer's takehome brief -- not mine to publish
+Double_Descent_Take_Home.pdf
+
+# Journal-published PDFs (redistribution unclear); arXiv preprints are kept
+resources/papers/kobak2020_optimal_ridge_penalty_can_be_negative.pdf
+resources/papers/krogh_hertz1992_linear_perceptron_with_noise.pdf

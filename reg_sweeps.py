@@ -16,7 +16,9 @@ import matplotlib.pyplot as plt
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import LogNorm, LinearSegmentedColormap
 
-import sweep_data as S
+import dataset as S
+
+from figs import cache_path, fig_path
 
 SIGMA = S.SIGMA
 SEEDS = 30
@@ -115,15 +117,15 @@ def draw(ax, xs, curves, levels, norm, cmap, xlabel, title, lo_lab, hi_lab):
 
 def main(cached=False):
     import os
-    if cached and os.path.exists("reg_sweeps.npz"):
-        z = np.load("reg_sweeps.npz")
+    if cached and os.path.exists(cache_path("reg_sweeps.npz")):
+        z = np.load(cache_path("reg_sweeps.npz"))
         vd, Rd, Ed, vm, Rm, Em = (z[k] for k in
                                   ["vd", "Rd", "Ed", "vm", "Rm", "Em"])
         print("loaded reg_sweeps.npz")
     else:
         vd, Rd, Ed = sweep("data")
         vm, Rm, Em = sweep("model")
-        np.savez("reg_sweeps.npz", vd=vd, Rd=Rd, Ed=Ed, vm=vm, Rm=Rm, Em=Em)
+        np.savez(cache_path("reg_sweeps.npz"), vd=vd, Rd=Rd, Ed=Ed, vm=vm, Rm=Rm, Em=Em)
 
     fig, axes = plt.subplots(2, 2, figsize=(13.8, 9.2))
     lam_norm = LogNorm(vmin=1e-5, vmax=1.0)
@@ -144,7 +146,7 @@ def main(cached=False):
         "GD steps $t$   (lightest = trained to convergence)", fontsize=9)
     fig.suptitle("Fixed regularization strengths across both sweeps",
                  fontsize=12, x=0.006, ha="left")
-    fig.savefig("reg_sweeps.png", dpi=160, bbox_inches="tight")
+    fig.savefig(fig_path("reg_sweeps.png"), dpi=160, bbox_inches="tight")
     print("wrote reg_sweeps.png")
 
     i = list(vm).index(100)

@@ -13,8 +13,10 @@ Experiment B: sweep dataset size n at fixed d. Is test error monotone in n?
 import numpy as np
 import matplotlib.pyplot as plt
 
-from data import Problem
+from dataset import Problem
 from solvers import minnorm_solve
+
+from figs import fig_path
 
 N = 100
 D_MAX = 300
@@ -153,7 +155,7 @@ def plot(p, ds, mn, ridge, early, ns, d_fix, b_mn, b_or, b_cv):
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
     fig.tight_layout()
-    fig.savefig("regularization.png", dpi=160)
+    fig.savefig(fig_path("regularization.png"), dpi=160)
     print("wrote regularization.png")
 
 

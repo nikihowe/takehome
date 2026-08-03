@@ -19,7 +19,9 @@ That asymmetry is the whole answer: data adds information, parameters do not.
 import numpy as np
 import matplotlib.pyplot as plt
 
-import sweep_data as S
+import dataset as S
+
+from figs import fig_path
 
 SIGMA = S.SIGMA
 BLUE, ORANGE, GREEN, INK, MUTED = "#2563eb", "#ea7317", "#059669", "#1c1917", "#78716c"
@@ -96,7 +98,7 @@ def main():
     fig.suptitle("Data adds information; parameters do not", fontsize=12,
                  x=0.005, ha="left", y=0.995)
     fig.tight_layout()
-    fig.savefig("asymmetry.png", dpi=160)
+    fig.savefig(fig_path("asymmetry.png"), dpi=160)
     print("wrote asymmetry.png")
 
     print(f"\n{'x':>7} | grow model d (n=200)      | grow data n (d=200)")

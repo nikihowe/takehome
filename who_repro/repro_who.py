@@ -23,6 +23,8 @@ from sklearn.model_selection import train_test_split
 
 from who_data import load_who
 
+from figs import fig_path
+
 X, y = load_who()
 D = X.shape[1]
 NUM_REPEATS = 30
@@ -76,7 +78,7 @@ axes[1].set_title(title)
 axes[1].legend()
 
 fig.tight_layout()
-fig.savefig("who_fig3_repro.png", dpi=150)
+fig.savefig(fig_path("who_fig3_repro.png"), dpi=150)
 
 mean_test = by_n["Test MSE"].mean()
 mean_sv = by_n["Smallest Non-Zero Singular\nValue of Training Features X"].mean()

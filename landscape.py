@@ -9,7 +9,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 
-from sweep_data import run_one, SIGMA
+from dataset import run_one, SIGMA
+
+from figs import cache_path, fig_path
 
 MUTED = "#78716c"
 
@@ -90,20 +92,20 @@ def plot(ds, ns, Z, fname="landscape.png", flip=False):
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     fig.tight_layout()
-    fig.savefig(fname, dpi=160)
+    fig.savefig(fig_path(fname), dpi=160)
     print(f"wrote {fname}")
 
 
 if __name__ == "__main__":
     import os
     import sys
-    if "--cached" in sys.argv and os.path.exists("landscape.npz"):
-        z = np.load("landscape.npz")
+    if "--cached" in sys.argv and os.path.exists(cache_path("landscape.npz")):
+        z = np.load(cache_path("landscape.npz"))
         ds, ns, Z = z["ds"], z["ns"], z["Z"]
         print("loaded landscape.npz")
     else:
         ds, ns, Z = run()
-        np.savez("landscape.npz", ds=ds, ns=ns, Z=Z)
+        np.savez(cache_path("landscape.npz"), ds=ds, ns=ns, Z=Z)
     plot(ds, ns, Z)
     plot(ds, ns, Z, fname="landscape_flipped.png", flip=True)
     i, j = np.unravel_index(np.argmax(Z), Z.shape)

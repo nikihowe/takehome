@@ -7,7 +7,9 @@ statement. Same W_STAR and same solver, so the two are directly comparable.
 
 import numpy as np
 
-from sweep_data import run_one, seeds_for, SIGMA, W_STAR, D_MAX
+from dataset import run_one, seeds_for, SIGMA, W_STAR, D_MAX
+
+from figs import cache_path
 
 COLORS = {10: "#2563eb", 100: "#ea7317", 1000: "#059669", 10000: "#7c3aed"}
 
@@ -41,7 +43,7 @@ if __name__ == "__main__":
     import sys
     ns = [int(a) for a in sys.argv[1:]] or [10, 100, 1000]
     res = main(ns)
-    np.savez("sweep_model.npz", **{str(n): np.vstack(v) for n, v in res.items()})
+    np.savez(cache_path("sweep_model.npz"), **{str(n): np.vstack(v) for n, v in res.items()})
     print("cached -> sweep_model.npz")
 
     print("\npeak location and behaviour:")

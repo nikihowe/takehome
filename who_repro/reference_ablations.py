@@ -1,3 +1,15 @@
+"""THIRD-PARTY FILE -- not written by me. Vendored for reference only.
+
+Source: linear_regression_ablations.py from the paper's own repository,
+  https://github.com/RylanSchaeffer/Stanford-AI-Alignment-Double-Descent-Tutorial
+accompanying Schaeffer et al., "Double Descent Demystified" (arXiv:2303.14151).
+
+Kept unmodified so the protocol our reproduction matches (min-norm fit, test set
+= all held-out rows, sns.lineplot means, the ymin/ymax convention) can be checked
+against the original. It is not imported or executed by any of our scripts, and
+it will not run here as-is: it depends on a `src/` package we did not vendor.
+"""
+
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 import os

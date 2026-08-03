@@ -8,6 +8,8 @@ Right -- rescaled by n/d: the curves collapse, showing the peak is governed by
 import numpy as np
 import matplotlib.pyplot as plt
 
+from figs import cache_path, fig_path
+
 SIGMA = 0.5
 # categorical hues in fixed order (validated: chroma, CVD, normal-vision floors)
 COLORS = {10: "#2563eb", 100: "#ea7317", 1000: "#059669", 10000: "#7c3aed"}
@@ -15,8 +17,8 @@ STYLES = {10: "-", 100: "--", 1000: "-.", 10000: (0, (3, 1, 1, 1, 1, 1))}
 INK, MUTED = "#1c1917", "#78716c"
 
 
-def load(path="sweep_data.npz"):
-    z = np.load(path)
+def load(path=None):
+    z = np.load(path or cache_path("sweep_data.npz"))
     return {int(k): z[k] for k in z.files}
 
 
@@ -64,7 +66,7 @@ def plot(res, fname="sweep_data.png"):
                  arrowprops=dict(arrowstyle="->", color=INK, lw=1))
 
     fig.tight_layout()
-    fig.savefig(fname, dpi=160)
+    fig.savefig(fig_path(fname), dpi=160)
     print(f"wrote {fname}")
 
 
