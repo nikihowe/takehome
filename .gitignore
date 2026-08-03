@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# artifacts — keep the code, not the outputs
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+wandb/
