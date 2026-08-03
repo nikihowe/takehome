@@ -10,19 +10,13 @@
   CPU on small models — use `--device mps` unless CPU-reproducible numbers are required.
 - HF cache is global at `~/.cache/huggingface`; many models are already downloaded.
 
-## Style
-- Direct and concise. Lead with the answer, then the reasoning.
+## Behavior
+- Direct and concise.
 - Show real output over describing it. Don't claim something works without running it.
-- Flag uncertainty explicitly rather than hedging everything.
-- Don't over-engineer: this is timed exploratory work, not production.
-
-## Method
-- Run the trivial baseline before optimizing anything.
-- Seeds + error bars before believing any gap.
-- Say when a result is null or a hypothesis died — don't quietly tune until it looks good.
+- Flag uncertainty explicitly rather than hedging.
+- Don't over-engineer: this is timed exploratory work, not production. Do the simple thing.
+- If a result looks surprisingly good, look for a bug before believing it.
 
 ## Gotchas
 - `transformers` is v5, most online examples are v4: `evaluation_strategy`→`eval_strategy`,
   `no_cuda`→`use_cpu`, `Trainer(tokenizer=)`→`Trainer(processing_class=)`.
-
-<!-- TOMORROW: append task-specific facts here once the brief is known -->
